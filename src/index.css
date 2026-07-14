@@ -1,0 +1,251 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* GP Mercatus design system — white / yellow / black, premium light agency theme.
+   All colors MUST be HSL. `.dark` scopes the black anchor sections (footer, dark bands). */
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 240 8% 7%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 240 8% 7%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 8% 7%;
+
+    --primary: 45 93% 47%;
+    --primary-foreground: 240 8% 6%;
+
+    --secondary: 45 33% 95%;
+    --secondary-foreground: 240 8% 10%;
+
+    --muted: 45 20% 95%;
+    --muted-foreground: 240 5% 40%;
+
+    --accent: 45 93% 47%;
+    --accent-foreground: 240 8% 6%;
+
+    --destructive: 0 72% 45%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 240 6% 89%;
+    --input: 240 6% 85%;
+    --ring: 45 93% 47%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 0 0% 99%;
+    --sidebar-foreground: 240 8% 7%;
+    --sidebar-primary: 45 93% 47%;
+    --sidebar-primary-foreground: 240 8% 6%;
+    --sidebar-accent: 45 20% 95%;
+    --sidebar-accent-foreground: 240 8% 10%;
+    --sidebar-border: 240 6% 89%;
+    --sidebar-ring: 45 93% 47%;
+  }
+
+  /* Black anchor sections — footer and any deliberately dark band. */
+  .dark {
+    --background: 240 6% 4%;
+    --foreground: 45 25% 97%;
+
+    --card: 240 5% 7%;
+    --card-foreground: 45 25% 97%;
+
+    --popover: 240 5% 8%;
+    --popover-foreground: 45 25% 97%;
+
+    --primary: 49 100% 51%;
+    --primary-foreground: 240 6% 5%;
+
+    --secondary: 240 4% 11%;
+    --secondary-foreground: 45 25% 97%;
+
+    --muted: 240 4% 12%;
+    --muted-foreground: 240 5% 64%;
+
+    --accent: 49 100% 51%;
+    --accent-foreground: 240 6% 5%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 45 25% 97%;
+
+    --border: 240 4% 14%;
+    --input: 240 4% 16%;
+    --ring: 49 100% 51%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    /* Native smooth-scroll intentionally off — Lenis drives scrolling. */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-display;
+    letter-spacing: -0.02em;
+  }
+
+  ::selection {
+    background: hsl(48 100% 50%);
+    color: hsl(240 8% 6%);
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--background));
+  }
+  ::-webkit-scrollbar-thumb {
+    background: hsl(240 6% 80%);
+    border-radius: 999px;
+    border: 2px solid hsl(var(--background));
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(240 6% 68%);
+  }
+
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  /* Subtle blueprint grid for light sections */
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, hsl(240 8% 10% / 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, hsl(240 8% 10% / 0.05) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+
+  /* Grid variant for yellow / dark sections */
+  .bg-grid-dark {
+    background-image:
+      linear-gradient(to right, hsl(0 0% 0% / 0.07) 1px, transparent 1px),
+      linear-gradient(to bottom, hsl(0 0% 0% / 0.07) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  /* Film-grain noise overlay */
+  .bg-noise {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E");
+  }
+
+  .text-stroke-primary {
+    -webkit-text-stroke: 1.5px hsl(var(--primary) / 0.75);
+    color: transparent;
+  }
+
+  .glow-primary {
+    box-shadow: 0 30px 90px -32px hsl(var(--primary) / 0.45);
+  }
+
+  .mask-fade-x {
+    mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Drifting ambient gradient blobs — transform-only, GPU composited */
+  .animate-aurora-a {
+    animation: aurora-a 18s ease-in-out infinite;
+  }
+  .animate-aurora-b {
+    animation: aurora-b 23s ease-in-out infinite;
+  }
+  .animate-aurora-c {
+    animation: aurora-c 27s ease-in-out infinite;
+  }
+
+  /* Light sweep across a card on hover */
+  .card-shine {
+    position: relative;
+    overflow: hidden;
+  }
+  .card-shine::after {
+    content: "";
+    position: absolute;
+    top: -20%;
+    bottom: -20%;
+    left: -45%;
+    width: 42%;
+    transform: translateX(-30%) skewX(-18deg);
+    background: linear-gradient(90deg, transparent, hsl(0 0% 100% / 0.3), transparent);
+    transition: transform 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+    pointer-events: none;
+  }
+  .card-shine:hover::after {
+    transform: translateX(440%) skewX(-18deg);
+  }
+}
+
+@keyframes aurora-a {
+  0%,
+  100% {
+    transform: translate3d(-4%, -3%, 0) scale(1) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(6%, 5%, 0) scale(1.18) rotate(10deg);
+  }
+}
+
+@keyframes aurora-b {
+  0%,
+  100% {
+    transform: translate3d(3%, 4%, 0) scale(1.08);
+  }
+  50% {
+    transform: translate3d(-6%, -6%, 0) scale(0.92);
+  }
+}
+
+@keyframes aurora-c {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(5%, -6%, 0) scale(1.15);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-aurora-a,
+  .animate-aurora-b,
+  .animate-aurora-c,
+  .animate-marquee,
+  .animate-float,
+  .animate-spin-slow {
+    animation: none !important;
+  }
+  .card-shine::after {
+    display: none;
+  }
+}
